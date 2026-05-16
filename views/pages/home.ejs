@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <%- include('../layout/head', { pageTitle: pageTitle }) %>
+  </head>
+  <body>
+    <div class="page-shell">
+      <%- include('../layout/nav') %>
+
+      <main>
+        <section class="hero panel">
+          <div class="hero-copy">
+            <h2 class="eyebrow">Welcome to</h2>
+            <h1>The Dawat Place</h1>
+            <p class="lead">
+              Experience culinary excellence in an elegant setting. Our award-winning chefs craft memorable dishes using the finest seasonal ingredients.
+            </p>
+
+            <div class="hero-actions">
+              <a class="button button--primary" href="/menu">View Menu</a>
+              <a class="button button--secondary" href="/reservations">Book a Table</a>
+            </div>
+          </div>
+
+          <div class="hero-art">
+            <img
+              src="/images/restaurant.png"
+              alt="Elegant restaurant dining room"
+            />
+          </div>
+        </section>
+
+        <section class="section-heading">
+          <p class="eyebrow">Featured</p>
+          <h2>Today's Signature Dishes</h2>
+        </section>
+
+        <section class="featured-grid">
+          <% featuredDishes.forEach(function(dish) { %>
+            <article class="featured-card">
+              <img src="<%= dish.image %>" alt="<%= dish.title %>" onerror="this.onerror=null;
+              this.src='/images/restaurant.png';" />
+              <div class="featured-card__content">
+                <h3><%= dish.title %></h3>
+                <p><%= dish.description %></p>
+              </div>
+            </article>
+          <% }) %>
+        </section>
+
+        <section class="section-heading">
+          <p class="eyebrow">Quick links</p>
+          <h2>Explore The Dawat Place</h2>
+        </section>
+
+        <section class="quick-links">
+          <% quickLinks.forEach(function(link) { %>
+            <a class="quick-link-card" href="<%= link.href %>">
+              <span><%= link.label %></span>
+              <strong>Go</strong>
+            </a>
+          <% }) %>
+        </section>
+      </main>
+
+      <%- include('../layout/footer') %>
+    </div>
+  </body>
+</html>

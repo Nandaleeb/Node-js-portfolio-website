@@ -1,0 +1,25 @@
+<header class="site-header">
+  <a class="brand" href="/">
+    <span class="brand-text"><%= siteName %></span>
+  </a>
+
+  <nav class="site-nav" aria-label="Primary">
+    <a class="<%= currentPath === '/' ? 'active' : '' %>" href="/">Home</a>
+    <a class="<%= currentPath === '/menu' ? 'active' : '' %>" href="/menu">Menu</a>
+    <a class="<%= currentPath === '/reservations' ? 'active' : '' %>" href="/reservations">Reservations</a>
+    <a class="<%= currentPath === '/cart' ? 'active' : '' %>" href="/cart">
+      <i class="fa fa-shopping-cart"></i> Cart
+      <% if (typeof cart !== 'undefined' && cart.length > 0) { %>
+        <span style="background:#1ca7b8;color:#fff;border-radius:12px;padding:2px 8px;font-size:0.9em;margin-left:4px;vertical-align:top;">
+          <%= cart.length %>
+        </span>
+      <% } %>
+    </a>
+    <% if (!userId) { %>
+      <a class="<%= currentPath === '/login' ? 'active' : '' %>" href="/login">Login</a>
+      <a class="<%= currentPath === '/register' ? 'active' : '' %>" href="/register">Register</a>
+    <% } else { %>
+      <a href="/logout">Logout</a>
+    <% } %>
+  </nav>
+</header>

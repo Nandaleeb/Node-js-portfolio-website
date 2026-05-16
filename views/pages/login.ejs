@@ -1,0 +1,29 @@
+<%- include('../layout/head') %>
+<%- include('../layout/nav') %>
+
+<div class="auth-card">
+  <h2>Login</h2>
+  <div class="subtitle">Sign in to your account.</div>
+  <% if (error_msg) { %>
+    <div class="alert alert-danger"><%= error_msg %></div>
+  <% } %>
+  <% if (success_msg) { %>
+    <div class="alert alert-success"><%= success_msg %></div>
+  <% } %>
+  <form action="/login" method="POST">
+    <div class="mb-3">
+      <label for="username" class="form-label">Username</label>
+      <input type="text" name="username" id="username" required class="form-control" autocomplete="username">
+    </div>
+    <div class="mb-3">
+      <label for="password" class="form-label">Password</label>
+      <input type="password" name="password" id="password" required class="form-control" autocomplete="current-password">
+    </div>
+    <button type="submit" class="btn btn-primary w-100 btn-auth">Login</button>
+  </form>
+  <div class="mt-3 text-center">
+    <small>Don't have an account? <a href="/register">Register</a></small>
+  </div>
+</div>
+
+<%- include('../layout/footer') %>

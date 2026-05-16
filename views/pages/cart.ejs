@@ -1,0 +1,50 @@
+<%- include('../layout/head') %>
+<%- include('../layout/nav') %>
+
+<div class="auth-card">
+  <h2>Your Cart</h2>
+  <% if (cart.length === 0) { %>
+    <p style="color:#b71c1c;font-weight:600;">Your cart is empty.</p>
+  <% } else { %>
+    <div class="cart-expanded-view">
+      <% let cartTotal = 0; %>
+      <% cart.forEach(item => { %>
+        <% const price = Number(item.price); %>
+        <% const total = price * item.quantity; cartTotal += total; %>
+        <div class="cart-item-expanded">
+          <div class="cart-item-main">
+            <div class="cart-item-info">
+              <i class="fa fa-cutlery"></i>
+              <span class="cart-item-name"><%= item.name %></span>
+            </div>
+            <div class="cart-item-details">
+              <span class="cart-item-label">Price:</span> $<%= price.toFixed(2) %>
+              <span class="cart-item-label">Quantity:</span>
+              <form action="/cart/update" method="POST" class="cart-item-qty-form">
+                <input type="hidden" name="itemId" value="<%= item.itemId %>">
+                <input type="number" name="quantity" value="<%= item.quantity %>" min="1">
+                <button type="submit" class="btn btn-sm btn-primary">Update</button>
+              </form>
+              <span class="cart-item-label">Total:</span> $<%= total.toFixed(2) %>
+            </div>
+            <form action="/cart/delete" method="POST" class="cart-item-delete-form">
+              <input type="hidden" name="itemId" value="<%= item.itemId %>">
+              <button type="submit" class="btn btn-sm btn-danger">Delete</button>
+            </form>
+          </div>
+          <% if (item.description) { %>
+            <div class="cart-item-description">
+              <span class="cart-item-label">Description:</span> <%= item.description %>
+            </div>
+          <% } %>
+        </div>
+      <% }) %>
+      <div class="cart-total-expanded">
+        <span>Cart Total:</span>
+        <span class="cart-total-amount">$<%= cartTotal.toFixed(2) %></span>
+      </div>
+    </div>
+  <% } %>
+</div>
+
+<%- include('../layout/footer') %>

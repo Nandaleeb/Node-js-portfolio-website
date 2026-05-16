@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <%- include('../layout/head', { pageTitle: pageTitle }) %>
+  </head>
+  <body>
+    <div class="page-shell">
+      <%- include('../layout/nav') %>
+
+      <main>
+        <section class="section-heading panel panel--intro">
+          <p class="eyebrow">Menu</p>
+          <h1>Culinary Masterpieces</h1>
+          <p class="lead">
+            Discover our carefully curated menu featuring fresh, seasonal ingredients prepared by our award-winning culinary team.
+          </p>
+        </section>
+
+        <% categories.forEach(function(category) { %>
+          <section class="menu-section">
+            <h2 class="menu-section__title"><%= category %></h2>
+            <div class="menu-grid">
+              <% menuItems.filter(item => item.category === category).forEach(function(item) { %>
+                <article class="menu-card">
+                  <img src="<%= item.image %>" alt="<%= item.name %>" onerror="this.onerror=null;this.src='/images/restaurant.png';" />
+                  <div class="menu-card__content">
+                    <h3><%= item.name %></h3>
+                    <p class="menu-card__price">$<%= Number(item.price).toFixed(2) %></p>
+                    <p class="menu-card__description"><%= item.description %></p>
+                    <form action="/cart/add" method="POST" style="margin-top:16px;display:flex;gap:10px;align-items:center;justify-content:flex-start;">
+                      <input type="hidden" name="itemId" value="<%= item._id %>">
+                      <input type="hidden" name="name" value="<%= item.name %>">
+                      <input type="hidden" name="price" value="<%= Number(item.price) %>">
+                      <label style="font-weight:600;color:#178ca5;font-size:1rem;" for="qty-<%= item._id %>">Qty:</label>
+                      <input id="qty-<%= item._id %>" type="number" name="quantity" value="1" min="1" style="width:54px;padding:4px 8px;border-radius:8px;border:1px solid #e0e0e0;font-size:1rem;" required>
+                      <button type="submit" class="btn btn-primary btn-sm" style="padding:8px 18px;border-radius:8px;font-size:1rem;font-weight:700;display:inline-flex;align-items:center;gap:6px;">
+                        <i class="fa fa-cart-plus"></i> Add to Cart
+                      </button>
+                    </form>
+                  </div>
+                </article>
+              <% }) %>
+            </div>
+          </section>
+        <% }) %>
+      </main>
+
+      <%- include('../layout/footer') %>
+    </div>
+  </body>
+</html>
